@@ -1,0 +1,5 @@
+.env
+.dev.vars
+*.local
+curl.conf
+__pycache__/
