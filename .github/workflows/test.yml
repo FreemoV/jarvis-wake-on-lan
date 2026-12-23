@@ -1,0 +1,21 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node --test tests/relay.test.mjs
+      - run: sh -n router/agent.sh
+      - run: python3 -m py_compile generate.py
+      - run: node --check --input-type=module < iphone/Jarvis-PC.js
